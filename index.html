@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indicator to SHACL</title>
+<meta name="claude:search" content="A one-page explainer on turning a narrative anti-money-laundering risk indicator into a SHACL rule with an AI agent and test cases. It walks through one example from text to rule to validation report. Read it by scrolling.">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1c2330;--mute:#5d6675;--line:#dcd8ce;--accent:#1f5fbf;--soft:#e8eefb;--ok:#1d7a4f;--okbg:#e3f3ea;--no:#b3382f;--nobg:#fbe9e7;--mark:#fdeeb8;--code:#f1efe9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151b;--card:#1a1f28;--ink:#e8eaf0;--mute:#9aa4b5;--line:#2c3442;--accent:#7fb0ff;--soft:#1f2b42;--ok:#6fd3a2;--okbg:#153427;--no:#ff9a8f;--nobg:#3d201d;--mark:#4d4114;--code:#11151c}}
+:root[data-theme="dark"]{--bg:#12151b;--card:#1a1f28;--ink:#e8eaf0;--mute:#9aa4b5;--line:#2c3442;--accent:#7fb0ff;--soft:#1f2b42;--ok:#6fd3a2;--okbg:#153427;--no:#ff9a8f;--nobg:#3d201d;--mark:#4d4114;--code:#11151c}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:912px;margin:0 auto;padding:8px 16px 40px}
+section{padding:36px 0;border-bottom:1px solid var(--line)}
+section:last-child{border-bottom:0}
+.in{min-width:0}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.12;margin:0 0 18px;text-wrap:balance}
+h2{font-size:clamp(23px,4vw,34px);line-height:1.2;margin:0 0 18px;text-wrap:balance}
+.kicker{color:var(--accent);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}
+.lead{font-size:clamp(17px,2.4vw,21px);color:var(--mute);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0}
+ul{padding-left:20px;margin:8px 0}
+li{margin:5px 0}
+mark{background:var(--mark);color:inherit;padding:0 3px;border-radius:3px}
+blockquote{margin:0;font-size:clamp(19px,3vw,26px);line-height:1.45;border-left:4px solid var(--accent);padding:4px 0 4px 18px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.step{flex:1 1 150px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.step b{display:block;color:var(--accent);font-size:13px}
+.note{background:var(--soft);border-radius:10px;padding:12px 16px;margin-top:16px}
+.ok{color:var(--ok)}.no{color:var(--no)}
+.verdict{border-radius:8px;padding:9px 12px;font-size:15px}
+.verdict.ok{background:var(--okbg)}.verdict.no{background:var(--nobg)}
+.big{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--ink);font:13px -apple-system,"Segoe UI",Roboto,sans-serif}
+svg .m{fill:var(--mute);font-size:12px}
+svg circle{fill:var(--soft);stroke:var(--accent);stroke-width:1.5}
+svg path{stroke:var(--mute);stroke-width:1.5;fill:none}
+small,.credit{color:var(--mute);font-size:13px}
+figure.map{margin:24px 0 16px}
+.lane{margin:0 0 6px;font-size:13px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.track{display:flex;align-items:stretch;gap:6px}
+.node{flex:1 1 0;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 10px;text-align:center;font-size:13px;line-height:1.4;color:var(--mute);display:flex;flex-direction:column;justify-content:center}
+.node b{display:block;color:var(--ink);font-size:15px;margin-bottom:3px}
+.node.rule{background:var(--soft);border:2px solid var(--accent)}
+.node.person{border-style:dashed}
+.arrow{flex:0 0 auto;align-self:center;text-align:center;color:var(--accent);font-size:11px;line-height:1.25;min-width:20px}
+.arrow i{display:block;font-style:normal;font-size:20px}
+.arrow i::before{content:"→"}
+.arrow.back i+i::before{content:"←"}
+.reuse{text-align:center;color:var(--accent);font-size:13px;font-weight:600;margin:10px 0}
+@media (max-width:700px){
+  .track{flex-direction:column}
+  .node{flex:none}
+  .arrow i::before{content:"↓"}
+  .arrow.back{display:flex;gap:22px;justify-content:center}
+  .arrow.back i+i::before{content:"↑"}
+}
+.inline{display:inline!important;color:inherit!important;font-size:inherit!important}
+.check{margin:0 0 14px}
+.check h3{font-size:19px;margin:0 0 10px}
+.tag{display:inline-block;background:var(--accent);color:var(--card);border-radius:6px;padding:0 7px;font-size:14px;margin-right:4px}
+.io{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin:0 0 10px}
+.io p{margin:0;background:var(--soft);border-radius:8px;padding:8px 12px;font-size:15px}
+.io b,.explain>b{display:block;font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+.split{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;align-items:start}
+.check pre{font-size:12px}
+.explain{font-size:15px}
+.explain p{margin:4px 0 10px}
+.msg{color:var(--mute);font-size:13px}
+@media (max-width:760px){.split{grid-template-columns:minmax(0,1fr)}}
+.steps3{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.steps3 .card>*+*{margin-top:8px}
+.steps3 pre{font-size:12px}
+.facts{list-style:none;padding:0;font:13px/1.9 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.note.warn{background:var(--mark)}
+details summary{cursor:pointer;color:var(--accent);margin:0 0 10px}
+dl{margin:0}
+dl div{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:4px 16px;padding:8px 0;border-bottom:1px solid var(--line)}
+dt{font-weight:600}dd{margin:0}
+@media (max-width:560px){dl div{grid-template-columns:minmax(0,1fr)}}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+
+<section><div class="in">
+  <p class="kicker">The idea</p>
+  <h1>From a written risk indicator to a rule a machine can check</h1>
+  <p class="lead">Banks have written warning signs of money laundering, called <b>risk indicators</b>. Here an AI agent turns one of them into a <a href="#shacl">SHACL</a> rule (a checklist a computer can run), tests it on examples and fixes it until it behaves. A person approves the result.</p>
+  <figure class="map" aria-label="Overview. To build the rule: a risk indicator goes to an AI agent, which drafts SHACL, tests it on cases with known answers and repairs it until it behaves; a person then approves the rule. To use the rule: a set of payments is validated against it, giving a match or no match with reasons, and an analyst decides.">
+    <p class="lane">Build the rule · once per indicator</p>
+    <div class="track">
+      <div class="node"><b>Risk indicator</b>Narrative text, analyst’s questions, data fields</div>
+      <div class="arrow"><i></i></div>
+      <div class="node"><b>AI agent</b>An AI model that writes the checks and can test them</div>
+      <div class="arrow back"><i></i>draft<i></i>feedback</div>
+      <div class="node"><b>Test cases</b>Payments with known answers</div>
+      <div class="arrow"><i></i></div>
+      <div class="node rule"><b>SHACL rule</b>Approved by a person</div>
+    </div>
+    <p class="reuse">↓ the approved rule is used below ↓</p>
+    <p class="lane">Use the rule · every time</p>
+    <div class="track">
+      <div class="node"><b>Payments</b>A group picked out for checking</div>
+      <div class="arrow"><i></i></div>
+      <div class="node rule"><b>SHACL validation</b>Runs the rule on the payments</div>
+      <div class="arrow"><i></i></div>
+      <div class="node"><b>Verdict + reasons</b>Match, or which check failed</div>
+      <div class="arrow"><i></i></div>
+      <div class="node person"><b>Analyst</b>Decides what to do</div>
+    </div>
+  </figure>
+  <p class="credit">Indicator text from <a href="https://framework.amltrix.com">AMLTRIX</a>, © 2025 UAB Amlyze, used under the <a href="https://framework.amltrix.com/license">AMLTRIX License Terms</a>. Not endorsed by AMLTRIX.</p>
+</div></section>
+
+<section id="shacl"><div class="in">
+  <p class="kicker">Start here</p>
+  <h2>What is SHACL?</h2>
+  <p class="lead"><b>SHACL is a standard way to write a checklist for data.</b> You write down what the data should look like, a program compares the data with your list, and it reports every item that fails, with a message. (The letters stand for Shapes Constraint Language. It is published by W3C, the body behind many web standards.)</p>
+  <div class="steps3">
+    <div class="card"><h3>1 · The data: simple facts</h3>
+      <p>The data is a set of facts, each saying <i>thing → relationship → value</i>.</p>
+      <ul class="facts">
+        <li>payment 1 → paid by → Ann</li>
+        <li>payment 1 → paid to → Bob</li>
+        <li>payment 2 → paid to → Bob</li>
+      </ul>
+      <p><small>This way of writing facts is called RDF. Linked together, the facts form a “graph”.</small></p></div>
+    <div class="card"><h3>2 · The rule: a “shape”</h3>
+      <p>“Every payment must say who paid.”</p>
+      <pre data-demo="shape">ex:PaymentShape a sh:NodeShape ;
+  sh:targetClass ex:Payment ;
+  sh:property [
+    sh:path ex:paidBy ;
+    sh:minCount 1 ;
+    sh:message "Who paid?" ] .</pre>
+      <p><small>Read it as: for every payment, there must be at least 1 “paid by”.</small></p></div>
+    <div class="card"><h3>3 · The result: a report</h3>
+      <p class="verdict ok">payment 1: passes</p>
+      <p class="verdict no" style="margin-top:8px">payment 2: fails<br>“Who paid?”</p>
+      <p style="margin-top:8px"><small>If everything passes, the data “conforms”.</small></p></div>
+  </div>
+  <div class="note"><b>What about “ontology”?</b> It is simply the agreed list of words the data may use, and what each means: here <i>payment</i>, <i>paid by</i>, <i>paid to</i>, <i>time</i>. The rule and the data must use the same words, or the rule finds nothing to check.</div>
+  <div class="note warn"><b>One twist in this project.</b> Usually a failed check means bad data. Here the checklist describes a <b>suspicious pattern</b>. So passing every check means “this looks like the pattern, take a look”. Failing means “this is not that pattern”.</div>
+</div></section>
+
+<section><div class="in">
+  <p class="kicker">1 · Input</p>
+  <h2>The narrative, plus a few rules from a person</h2>
+  <div class="grid">
+    <div class="card"><h3>Risk indicator narrative</h3>
+      <blockquote>“Funds <mark>quickly</mark> consolidated from <mark>multiple</mark> <mark>mule</mark> accounts into a single central exchange account <mark>without an apparent commercial or personal rationale</mark>.”</blockquote>
+      <p><small>Indicator IND00611, from AMLTRIX, a public catalogue of money-laundering methods. A “mule” account is one used to move money for someone else. The marked words are vague: a computer cannot check them as they stand.</small></p></div>
+    <div class="card"><h3>Extra human input rules</h3>
+      <ul>
+        <li><b>R1</b> There is one central account that receives the funds.</li>
+        <li><b>R2</b> The funds come from multiple accounts. Decide how many different accounts make it ‘multiple’.</li>
+        <li><b>R3</b> Think about whether the central account itself can be one of the payers.</li>
+        <li><b>R4</b> The funds are consolidated quickly. Decide what ‘quickly’ means.</li>
+      </ul></div>
+  </div>
+  <p class="note">The agent also gets the list of words it may use (the ontology): payments, each with a payer (<code>ex:from</code>), a receiver (<code>ex:to</code>) and a time (<code>ex:at</code>). Nothing else.</p>
+</div></section>
+
+<section><div class="in">
+  <p class="kicker">2 · Agent conversion</p>
+  <h2>What happened between input and rule</h2>
+  <div class="flow">
+    <div class="step"><b>DRAFT 1</b>The agent wrote four checks. It read “quickly” as within <b class="inline">24 hours</b>.</div>
+    <div class="step"><b>FEEDBACK</b><span class="big">30 / 36</span><br>It accepted payment sets that should be rejected, such as 4 payments spread over 15 hours.</div>
+    <div class="step"><b>DRAFT 2</b>It tightened “quickly” to <b class="inline">12 hours</b>. Nothing else in the checks changed.</div>
+    <div class="step"><b>RESULT</b><span class="big ok">36 / 36</span><br>and <b class="inline ok">35 / 35</b> on new cases it had never seen.</div>
+  </div>
+  <p class="note">So the 12 hours comes from the test cases, not from the narrative: whoever writes the cases sets the threshold, and a reviewer should check it. The cases include near misses such as 2 payers instead of 3. Passing does not show these thresholds are right for a real bank.</p>
+</div></section>
+
+<section><div class="in">
+  <p class="kicker">3 · Output</p>
+  <h2>The SHACL rule, and what it is about</h2>
+  <p class="lead">It describes one pattern, called “fan-in”: several accounts quickly paying into one. The rule is one shape holding four checks.</p>
+  <div class="card check">
+    <h3>The shape that holds the four checks</h3>
+    <div class="split">
+      <div class="explain"><b>What this SHACL says</b><p><code>sh:targetClass</code>: what to check, here each set of payments handed in. The code calls such a set <code>LoopCandidate</code>, a name left over from an earlier pattern.<br><code>ex:implementsIndicator</code>: which indicator the rule comes from.<br><code>sh:sparql</code>: a check written as a query. The four are shown below.</p></div>
+      <pre>ex:ConsolidationShape a sh:NodeShape ;
+    sh:targetClass ex:LoopCandidate ;
+    ex:implementsIndicator amx:IND00611 ;
+    sh:sparql [ R1 ] , [ R2 ] , [ R3 ] , [ R4 ] .</pre>
+    </div>
+  </div>
+  <p>A simple checklist item such as “at least one payer” is not enough to compare payments with each other. So each check here is written as a <b>query</b> (in a language called SPARQL) that <b>searches for what would break the pattern</b>. Finding nothing means the check passes.</p>
+  <p class="note"><b>You can understand the rule without reading the code.</b> If you want to: <code>$this</code> is the set being checked, <code>ex:leg</code> means “contains the payment”, and words starting with <code>?</code> are blanks the computer fills in.</p>
+  <div class="card check">
+    <h3><span class="tag">R1</span> One receiving account</h3>
+    <div class="io"><p><b>Human input</b>There is one central account that receives the funds.</p><p><b>What was decided</b>All payments must go to the same account.</p></div>
+    <div class="split">
+      <div class="explain"><b>What this SHACL says</b><p>Takes any two payments in the set and looks at who receives them. If two receivers differ, this is not one consolidation.</p><p class="msg">If it fails, the report says:<br>“(R1) The funds do not go to one central account: payments go to different beneficiary accounts.”</p></div>
+      <pre>SELECT $this ?value WHERE {
+    $this ex:leg ?other , ?value .
+    ?other ex:to ?x .
+    ?value ex:to ?y .
+    FILTER (?x != ?y)
+}</pre>
+    </div>
+  </div>
+  <div class="card check">
+    <h3><span class="tag">R2</span> At least 3 payers</h3>
+    <div class="io"><p><b>Human input</b>The funds come from multiple accounts. Decide how many different accounts make it ‘multiple’.</p><p><b>What was decided</b>“Multiple” means three or more different accounts.</p></div>
+    <div class="split">
+      <div class="explain"><b>What this SHACL says</b><p>Counts the different paying accounts. Fewer than 3 fails. Two payments from the same account count once.</p><p class="msg">If it fails, the report says:<br>“(R2) The funds come from fewer than three different accounts.”</p></div>
+      <pre>SELECT $this WHERE {
+    $this ex:leg ?l .
+    ?l ex:from ?payer .
+}
+GROUP BY $this
+HAVING (COUNT(DISTINCT ?payer) &lt; 3)</pre>
+    </div>
+  </div>
+  <div class="card check">
+    <h3><span class="tag">R3</span> The receiver is not a payer</h3>
+    <div class="io"><p><b>Human input</b>Think about whether the central account itself can be one of the payers.</p><p><b>What was decided</b>The central account cannot also pay into the pattern.</p></div>
+    <div class="split">
+      <div class="explain"><b>What this SHACL says</b><p>Looks for a payment sent by the very account that receives. If there is one, the set is not a clean fan-in.</p><p class="msg">If it fails, the report says:<br>“(R3) The central account that receives is also a payer.”</p></div>
+      <pre>SELECT $this ?value WHERE {
+    $this ex:leg ?value , ?other .
+    ?other ex:to ?central .
+    ?value ex:from ?central .
+}</pre>
+    </div>
+  </div>
+  <div class="card check">
+    <h3><span class="tag">R4</span> Within 12 hours</h3>
+    <div class="io"><p><b>Human input</b>The funds are consolidated quickly. Decide what ‘quickly’ means.</p><p><b>What was decided</b>“Quickly” means first to last payment in 12 hours at most.</p></div>
+    <div class="split">
+      <div class="explain"><b>What this SHACL says</b><p>Compares the payment times two by two. If one is more than 12 hours after another, it is too slow. Exactly 12 hours passes.</p><p class="msg">If it fails, the report says:<br>“(R4) The payments are more than 12 hours apart: not consolidated quickly.”</p></div>
+      <pre>SELECT $this ?value WHERE {
+    $this ex:leg ?first , ?value .
+    ?first ex:at ?t1 .
+    ?value ex:at ?t2 .
+    FILTER (?t2 &gt; ?t1 + "PT12H"^^xsd:dayTimeDuration)
+}</pre>
+    </div>
+  </div>
+  <p class="note"><b>Left out on purpose:</b> “mule” and “exchange” accounts (the data has no account roles) and “no commercial or personal rationale” (a human judgement). The full file is <code>output/IND00611/IND00611.shapes.ttl</code>: a draft, not yet approved.</p>
+</div></section>
+
+<section><div class="in">
+  <p class="kicker">Using the rule</p>
+  <h2>Payments in, verdict and reasons out</h2>
+  <p>A program takes the rule and a file of payments, and returns a yes or no with the reasons. No AI is involved at this stage.</p>
+  <details><summary>For developers: the code (Python, with the free pyshacl library)</summary>
+<pre>from pyshacl import validate
+from rdflib import Graph
+
+rule = Graph().parse("output/IND00611/IND00611.shapes.ttl")
+data = Graph().parse("candidate.ttl")      # the payments to examine
+
+conforms, report, text = validate(data, shacl_graph=rule, advanced=True)</pre>
+  </details>
+  <p class="note"><b>Read the verdict carefully.</b> These shapes describe the suspicious pattern. So <code>conforms = True</code> means <b>the payments match the indicator</b> and deserve a look. <code>False</code> means they do not, and the report says which part failed.</p>
+</div></section>
+
+<section><div class="in">
+  <p class="kicker">Using the rule · example</p>
+  <h2>Two sets of payments, one rule</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Set A</h3>
+      <svg viewBox="0 0 320 170" role="img" aria-label="Three accounts pay one central account between 09:10 and 16:30 on one day">
+        <path d="M70 30 L232 80 M70 85 L228 85 M70 140 L232 90"/>
+        <circle cx="45" cy="30" r="24"/><circle cx="45" cy="85" r="24"/><circle cx="45" cy="140" r="24"/><circle cx="265" cy="85" r="36"/>
+        <text x="45" y="34" text-anchor="middle">M1</text><text x="45" y="89" text-anchor="middle">M2</text><text x="45" y="144" text-anchor="middle">M3</text><text x="265" y="89" text-anchor="middle">Central</text>
+        <text class="m" x="130" y="36">09:10</text><text class="m" x="130" y="78">11:45</text><text class="m" x="130" y="134">16:30</text>
+      </svg>
+      <p class="verdict ok"><b>conforms = True</b><br>Matches the indicator: 3 payers, one receiver, within 12 hours. Send to an analyst.</p>
+    </div>
+    <div class="card">
+      <h3>Set B</h3>
+      <svg viewBox="0 0 320 170" role="img" aria-label="Two accounts pay one central account, two days apart">
+        <path d="M70 45 L232 80 M70 125 L232 92"/>
+        <circle cx="45" cy="45" r="24"/><circle cx="45" cy="125" r="24"/><circle cx="265" cy="85" r="36"/>
+        <text x="45" y="49" text-anchor="middle">M1</text><text x="45" y="129" text-anchor="middle">M2</text><text x="265" y="89" text-anchor="middle">Central</text>
+        <text class="m" x="112" y="44">2 Mar 09:10</text><text class="m" x="112" y="134">4 Mar 10:00</text>
+      </svg>
+      <p class="verdict no"><b>conforms = False</b><br>(R2) The funds come from fewer than three different accounts.<br>(R4) The payments are more than 12 hours apart.</p>
+    </div>
+  </div>
+  <p><small>Made-up payments. Both verdicts and messages come from running the rule above with pyshacl.</small></p>
+</div></section>
+
+<section><div class="in">
+  <p class="kicker">Where it fits</p>
+  <h2>What a team can do with the rule</h2>
+  <div class="flow">
+    <div class="step"><b>SELECT</b>Monitoring or an investigator names a set of payments</div>
+    <div class="step"><b>CONVERT</b>The payments are written as facts (RDF)</div>
+    <div class="step"><b>CHECK</b>SHACL validation runs the indicator rules</div>
+    <div class="step"><b>REVIEW</b>An analyst gets the match and the reasons</div>
+  </div>
+  <div class="grid" style="margin-top:14px">
+    <div class="card"><h3>Screening and triage</h3><p>Run many indicator rules over the same payments and see which patterns they match.</p></div>
+    <div class="card"><h3>Explanation</h3><p>Each check has a message, so a result comes with its reason.</p></div>
+    <div class="card"><h3>Audit trail</h3><p>Rule → indicator → analyst decisions → test results, all as files under version control.</p></div>
+    <div class="card"><h3>Portability</h3><p>SHACL is an open standard, so the rule is not tied to one company’s software. The software must support its query checks (SHACL-SPARQL).</p></div>
+  </div>
+</div></section>
+
+<section><div class="in">
+  <p class="kicker">Today’s limits</p>
+  <h2>What this does not do yet</h2>
+  <ul>
+    <li><b>It does not find the payments to check.</b> It judges a set that something else selected.</li>
+    <li><b>A match is not proof of money laundering.</b> It is a reason to look.</li>
+    <li><b>Only what is in the data can be checked.</b> Account roles and business rationale are left to people.</li>
+    <li><b>Small evaluation so far:</b> a few indicators, payment data only, made-up test cases.</li>
+    <li><b>Making test cases is the main effort</b> for each new indicator.</li>
+  </ul>
+  <p class="note">The goal: an analyst writes the indicator and judges a few examples, and gets back a tested rule they can read the reasons of and approve.</p>
+</div></section>
+
+<section><div class="in">
+  <p class="kicker">Glossary</p>
+  <h2>Words used on this page</h2>
+  <dl>
+    <div><dt>Risk indicator</dt><dd>A written warning sign that money laundering may be happening.</dd></div>
+    <div><dt>AML</dt><dd>Anti-money laundering.</dd></div>
+    <div><dt>AI agent</dt><dd>An AI model that can use tools, here to test its own drafts.</dd></div>
+    <div><dt>RDF</dt><dd>A way of writing data as facts: thing, relationship, value.</dd></div>
+    <div><dt>Ontology (vocabulary)</dt><dd>The agreed list of words the data and rules use, with their meanings.</dd></div>
+    <div><dt>SHACL</dt><dd>A standard for writing checks that data must pass.</dd></div>
+    <div><dt>Shape</dt><dd>A named group of checks, and what they apply to.</dd></div>
+    <div><dt>SPARQL</dt><dd>A language for asking questions of RDF data.</dd></div>
+    <div><dt>Conforms</dt><dd>The data passed every check.</dd></div>
+    <div><dt>Test cases</dt><dd>Example payment sets where the right answer is already known.</dd></div>
+  </dl>
+</div></section>
+
+</main>
+</body>
+</html>
