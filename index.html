@@ -106,7 +106,8 @@ a{color:var(--accent)}
 <section><div class="in">
   <p class="kicker">The idea</p>
   <h1>From a written risk indicator to a rule a machine can check</h1>
-  <p class="lead">Banks have written warning signs of money laundering, called <b>risk indicators</b>. Here an AI agent turns one of them into a <a href="#shacl">SHACL</a> rule (a checklist a computer can run), tests it on examples and fixes it until it behaves. A person approves the result.</p>
+  <p class="lead"><b>Risk indicators</b> are written as narrative text. Words like “quickly” or “multiple” can be read in more than one way. If an AI model (an LLM) reads the text and judges payments directly, its reading is hard to control: it can change from one run to the next.</p>
+  <p class="lead"><b>So we pin the reading down as a <a href="#shacl">SHACL</a> rule</b>, a checklist a computer can run. An AI agent drafts it, tests it on examples and fixes it, and a person approves it. From then on the same payments always get the same answer, and anyone can see why.</p>
   <figure class="map" aria-label="Overview. To build the rule: a risk indicator goes to an AI agent, which drafts SHACL, tests it on cases with known answers and repairs it until it behaves; a person then approves the rule. To use the rule: a set of payments is validated against it, giving a match or no match with reasons, and an analyst decides.">
     <p class="lane">Build the rule · once per indicator</p>
     <div class="track">
@@ -355,7 +356,6 @@ conforms, report, text = validate(data, shacl_graph=rule, advanced=True)</pre>
   <p class="kicker">Glossary</p>
   <h2>Words used on this page</h2>
   <dl>
-    <div><dt>Risk indicator</dt><dd>A written warning sign that money laundering may be happening.</dd></div>
     <div><dt>AML</dt><dd>Anti-money laundering.</dd></div>
     <div><dt>AI agent</dt><dd>An AI model that can use tools, here to test its own drafts.</dd></div>
     <div><dt>RDF</dt><dd>A way of writing data as facts: thing, relationship, value.</dd></div>
