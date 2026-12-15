@@ -136,7 +136,15 @@ a{color:var(--accent)}
 <section id="shacl"><div class="in">
   <p class="kicker">Start here</p>
   <h2>What is SHACL?</h2>
-  <p class="lead"><b>SHACL is a standard way to write a checklist for data.</b> You write down what the data should look like, a program compares the data with your list, and it reports every item that fails, with a message. (The letters stand for Shapes Constraint Language. It is published by W3C, the body behind many web standards.)</p>
+  <div class="card" style="margin-bottom:20px">
+    <p style="margin-top:0"><b>SHACL = Shapes Constraint Language</b>, said like “shackle”.</p>
+    <ul style="margin-bottom:0">
+      <li><b>Shapes</b>: what the data should look like. A payment has a payer, a receiver and a time.</li>
+      <li><b>Constraint</b>: a condition the data must meet, such as “at least 3 different payers”.</li>
+      <li><b>Language</b>: a fixed way to write these down, so a machine can check them.</li>
+    </ul>
+  </div>
+  <p class="lead"><b>SHACL is a standard way to write a checklist for data.</b> You write down what the data should look like, a program compares the data with your list, and it reports every item that fails, with a message. It is published by W3C, the body behind many web standards.</p>
   <div class="steps3">
     <div class="card"><h3>1 · The data: simple facts</h3>
       <p>The data is a set of facts, each saying <i>thing → relationship → value</i>.</p>
