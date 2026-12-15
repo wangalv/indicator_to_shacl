@@ -357,34 +357,21 @@ conforms, report, text = validate(data, shacl_graph=rule, advanced=True)</pre>
 </div></section>
 
 <section><div class="in">
-  <p class="kicker">Where it fits</p>
-  <h2>What a team can do with the rule</h2>
-  <div class="flow">
-    <div class="step"><b>SELECT</b>Monitoring, an investigator or an LLM names a set of payments</div>
-    <div class="step"><b>CONVERT</b>The payments are written as facts (RDF)</div>
-    <div class="step"><b>CHECK</b>SHACL validation runs the indicator rules</div>
-    <div class="step"><b>REVIEW</b>An analyst gets the match and the reasons</div>
-  </div>
-  <div class="grid" style="margin-top:14px">
-    <div class="card"><h3>Screening and triage</h3><p>Run many indicator rules over the same payments and see which patterns they match.</p></div>
-    <div class="card"><h3>Explanation</h3><p>Each check has a message, so a result comes with its reason.</p></div>
-    <div class="card"><h3>Audit trail</h3><p>Rule → indicator → analyst decisions → test results, all as files under version control.</p></div>
-    <div class="card"><h3>Gate for an LLM’s findings</h3><p>An LLM proposes suspicious sets; the rule checks each one before an analyst sees it. An idea: the LLM step is not built or tested here.</p></div>
-    <div class="card"><h3>Portability</h3><p>SHACL is an open standard, so the rule is not tied to one company’s software. The software must support its query checks (SHACL-SPARQL).</p></div>
-  </div>
-</div></section>
-
-<section><div class="in">
-  <p class="kicker">Today’s limits</p>
-  <h2>What this does not do yet</h2>
+  <p class="kicker">Status and references</p>
+  <h2>An idea to test, not a proven result</h2>
+  <p class="lead">This is a hypothesis. To know whether it works, it needs real data: real indicators and transactions, rules reviewed by the people who would use them, and a comparison with how rules are written today. The example on this page uses made-up test cases for one indicator.</p>
+  <h3>Similar explorations</h3>
+  <p>Others are trying the same pattern: an LLM drafts rules from text, with checks and people around it. None of these is about AML risk indicators, and in a quick search we found no published work that does that.</p>
   <ul>
-    <li><b>It does not find the payments to check.</b> It judges a set that something else selected.</li>
-    <li><b>A match is not proof of money laundering.</b> It is a reason to look.</li>
-    <li><b>Only what is in the data can be checked.</b> Account roles and business rationale are left to people.</li>
-    <li><b>Small evaluation so far:</b> a few indicators, payment data only, made-up test cases.</li>
-    <li><b>Making test cases is the main effort</b> for each new indicator.</li>
+    <li><b><a href="https://github.com/semantic-systems/text-to-shacl">Text2SHACL</a></b>: S. Appold, master’s thesis, Leuphana University Lüneburg. LLMs write SHACL for German social benefit eligibility rules, scored against shapes written by hand and checked by two domain experts.</li>
+    <li><b><a href="https://arxiv.org/abs/2506.10678">Automated Validation of Textual Constraints Against AutomationML via LLMs and SHACL</a></b>: T. Westermann et al., arXiv 2025, work in progress. An LLM turns written engineering rules into SHACL checks and explains the results in plain language.</li>
+    <li><b><a href="https://arxiv.org/abs/2608.07530">NL2SHACL-Bench</a></b>: Y. Zhou et al., ISWC 2026. A benchmark for turning requirements into SHACL. Current LLMs write valid SHACL but struggle with complex constraints, which supports keeping a person in the loop.</li>
+    <li><b><a href="https://arxiv.org/abs/2608.09028">PolicyKG</a></b>: P. Kaewsawee et al., arXiv 2026, under review. An LLM pipeline from policy documents to SHACL. It scores well on one set of policies and lower on a lease-law benchmark, so results depend on the domain.</li>
+    <li><b><a href="https://arxiv.org/abs/2601.01477">Can Legislation Be Made Machine-Readable in PROLEG?</a></b>: M.-M. Zin et al., arXiv 2026. An LLM drafts rules from GDPR Article 6, and legal experts validate and refine them before they run.</li>
+    <li><b><a href="https://www.usenix.org/conference/usenixsecurity26/presentation/cai">From Texts to Rules: Generating Sigma Rules with LLMs from Cyber Threat Reports</a></b>: Y. Cai et al., USENIX Security 2026. Threat-report text becomes detection rules, with a self-checking loop; four generated rules were accepted into the official Sigma repository.</li>
+    <li><b><a href="https://arxiv.org/abs/2309.02723">Using the Shapes Constraint Language for modelling regulatory requirements</a></b>: V. Heimsbakk and K. Torkelsen, arXiv 2023. No LLM, but SHACL is used to model public-sector regulation and kept up by domain experts.</li>
   </ul>
-  <p class="note">The goal: an analyst writes the indicator and judges a few examples, and gets back a tested rule they can read the reasons of and approve.</p>
+  <p><small>Read from abstracts and project pages; we have not reviewed the full papers.</small></p>
 </div></section>
 
 <section><div class="in">
