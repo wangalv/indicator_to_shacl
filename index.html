@@ -359,9 +359,9 @@ conforms, report, text = validate(data, shacl_graph=rule, advanced=True)</pre>
 <section><div class="in">
   <p class="kicker">Status and references</p>
   <h2>Works on dummy data, not yet tested in real business use</h2>
-  <p class="lead">We have run the whole agent flow end to end on dummy data, which is why the examples above exist. What has not been tried is real business use. That needs real data: real indicators and transactions, rules reviewed by the people who would use them, and a comparison with how rules are written today.</p>
+  <p class="lead">I am still exploring this direction. The agent flow has run end to end on one or two test cases with dummy data, which is why the examples above exist. It needs more real business use cases, with real data and the people who would use the rules, to show whether it holds up.</p>
   <h3>Similar explorations</h3>
-  <p>Others are trying the same pattern: an LLM drafts rules from text, with checks and people around it. None of these is about AML risk indicators, and in a quick search we found no published work that does that.</p>
+  <p>Others are trying the same pattern: an LLM drafts rules from text, with checks and people around it. None of these is about AML risk indicators, and in a quick search I found no published work that does that.</p>
   <ul>
     <li><b><a href="https://github.com/semantic-systems/text-to-shacl">Text2SHACL</a></b>: S. Appold, master’s thesis, Leuphana University Lüneburg. LLMs write SHACL for German social benefit eligibility rules, scored against shapes written by hand and checked by two domain experts.</li>
     <li><b><a href="https://arxiv.org/abs/2506.10678">Automated Validation of Textual Constraints Against AutomationML via LLMs and SHACL</a></b>: T. Westermann et al., arXiv 2025, work in progress. An LLM turns written engineering rules into SHACL checks and explains the results in plain language.</li>
@@ -371,7 +371,7 @@ conforms, report, text = validate(data, shacl_graph=rule, advanced=True)</pre>
     <li><b><a href="https://www.usenix.org/conference/usenixsecurity26/presentation/cai">From Texts to Rules: Generating Sigma Rules with LLMs from Cyber Threat Reports</a></b>: Y. Cai et al., USENIX Security 2026. Threat-report text becomes detection rules, with a self-checking loop; four generated rules were accepted into the official Sigma repository.</li>
     <li><b><a href="https://arxiv.org/abs/2309.02723">Using the Shapes Constraint Language for modelling regulatory requirements</a></b>: V. Heimsbakk and K. Torkelsen, arXiv 2023. No LLM, but SHACL is used to model public-sector regulation and kept up by domain experts.</li>
   </ul>
-  <p><small>Read from abstracts and project pages; we have not reviewed the full papers.</small></p>
+  <p><small>Read from abstracts and project pages; I have not reviewed the full papers.</small></p>
 </div></section>
 
 </main>
