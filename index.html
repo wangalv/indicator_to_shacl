@@ -175,17 +175,17 @@ a{color:var(--accent)}
 
 <section><div class="in">
   <p class="kicker">Why SHACL</p>
-  <h2>Why SHACL, when an LLM is involved</h2>
-  <p class="lead">Without an LLM, SQL is a good way to check payments. Once an LLM is involved, SHACL fits better.</p>
+  <h2>Why SHACL?</h2>
+  <p class="lead">Data by itself does not say what it must contain or how its parts must fit together. SHACL was created as a W3C standard (2017) so that such conditions can be written down and checked automatically, with a report of which conditions fail and why. That is the job here: turn a risk indicator into conditions, check data against them, and see which conditions fail and why. That also makes it a good way to check an LLM’s output against conditions a person approved.</p>
   <div class="steps3">
     <div class="card"><h3>The LLM can be left free</h3>
       <p>Whatever the LLM produces is checked afterwards by the rule. So there is less need to tie it down with careful prompts and context: you check the result, not the process. It catches wrong claims, not what the LLM missed.</p></div>
     <div class="card"><h3>A failure says why</h3>
       <p>SHACL reports which check failed, with its message, such as “(R4) The payments are more than 12 hours apart”. A plain SQL query returns rows, or nothing, and any explanation has to be built by hand. A reason is something an analyst, or the LLM, can act on.</p></div>
     <div class="card"><h3>Traceable</h3>
-      <p>The rule is a file under version control. Each check traces back to the indicator and to a person’s rule (R1 to R4), and the same payments always get the same answer.</p></div>
+      <p>The rule is a file under version control. Each check traces back to the indicator and to a person’s rule, and the same data always gets the same answer.</p></div>
   </div>
-  <p class="note"><b>Our reasoning, not a tested comparison with SQL.</b> Here the agent drafts the rule and test cases check it. An LLM that proposes suspicious sets, checked by the rule, is an idea that is not built. The cost of SHACL: the payments must first be written as a graph (RDF).</p>
+  <p class="note"><b>Our reasoning, not a tested comparison with SQL.</b> Here the agent drafts the rule and test cases check it. An LLM that proposes suspicious sets, checked by the rule, is an idea that is not built. The cost of SHACL: the data must first be written as facts (RDF, as shown above).</p>
 </div></section>
 
 <section><div class="in">
