@@ -112,9 +112,9 @@ a{color:var(--accent)}
 <section><div class="in">
   <p class="kicker">The idea</p>
   <h1>From a written risk indicator to a rule a machine can check</h1>
-  <p class="lead"><b>Risk indicators</b> are written as narrative text. Words like “quickly” or “multiple” can be read in more than one way. If an AI model (an LLM) reads the text and judges payments directly, its reading is hard to control: it can change from one run to the next.</p>
-  <p class="lead"><b>So we pin the reading down as a <a href="#shacl">SHACL</a> rule</b>, a checklist a computer can run. An AI agent drafts it, tests it on examples and fixes it, and a person approves it. From then on the same payments always get the same answer, and anyone can see why.</p>
-  <figure class="map" aria-label="Overview. To build the rule: a risk indicator goes to an AI agent, which drafts SHACL, tests it on cases with known answers and repairs it until it behaves; a person then approves the rule. To use the rule: a set of payments is validated against it, giving a match or no match with reasons, and an analyst decides.">
+  <p class="lead"><b>Risk indicators</b> are written as narrative text. Words like “quickly” or “multiple” can be read in more than one way. If an AI model (an LLM) reads the text and judges the data directly, its reading is hard to control: it can change from one run to the next.</p>
+  <p class="lead"><b>So we pin the reading down as a <a href="#shacl">SHACL</a> rule</b>, a checklist a computer can run. An AI agent drafts it, tests it on examples and fixes it, and a person approves it. From then on the same data always gets the same answer, and anyone can see why.</p>
+  <figure class="map" aria-label="Overview. To build the rule: a risk indicator goes to an AI agent, which drafts SHACL, tests it on cases with known answers and repairs it until it behaves; a person then approves the rule. To use the rule: a set of data is validated against it, giving a match or no match with reasons, and an analyst decides.">
     <p class="lane">Build the rule · once per indicator</p>
     <div class="track">
       <div class="node"><b>Risk indicator</b>Narrative text, analyst’s questions, data fields</div>
@@ -128,9 +128,9 @@ a{color:var(--accent)}
     <p class="reuse">↓ the approved rule is used below ↓</p>
     <p class="lane">Use the rule · every time</p>
     <div class="track">
-      <div class="node"><b>Payments</b>A group picked out for checking</div>
+      <div class="node"><b>Data</b>A set picked out for checking</div>
       <div class="arrow"><i></i></div>
-      <div class="node rule"><b>SHACL validation</b>Runs the rule on the payments</div>
+      <div class="node rule"><b>SHACL validation</b>Runs the rule on the data</div>
       <div class="arrow"><i></i></div>
       <div class="node"><b>Verdict + reasons</b>Match, or which check failed</div>
       <div class="arrow"><i></i></div>
