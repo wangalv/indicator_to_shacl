@@ -208,7 +208,6 @@ a{color:var(--accent)}
     <li><b>Validate.</b> It sends the rule to a tool that first checks the rule can run at all, then tests it on the prepared cases. Some cases should match the pattern and some should not; the rule must get both kinds right.</li>
     <li><b>Pass, or go round again.</b> If every case is right, the rule goes to a person. If not, the tool returns a score and some of the failed cases, and the agent repairs the rule and validates again.</li>
   </ol>
-  <p class="note">The agent reaches the test cases only through that tool, so it sees a score and some failures, not the whole set. A second set of cases it never sees checks the final rule. When to stop is set in the harness configuration (here, its instruction file): the goal that ends the loop, and exit rules such as a maximum number of tries. If an exit rule is reached before the goal, the agent stops and reports “not passed” with the cases still wrong.</p>
   <h3 style="margin-top:28px">What this looked like for IND00611</h3>
   <div class="flow">
     <div class="step"><b>DRAFT 1</b>The agent wrote four checks. It read “quickly” as within <b class="inline">24 hours</b>.</div>
