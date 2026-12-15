@@ -175,17 +175,17 @@ a{color:var(--accent)}
 
 <section><div class="in">
   <p class="kicker">Why SHACL</p>
-  <h2>Why a rule, and why SHACL?</h2>
+  <h2>Why SHACL, when an LLM is involved</h2>
+  <p class="lead">Without an LLM, SQL is a good way to check payments. Once an LLM is involved, SHACL fits better.</p>
   <div class="steps3">
-    <div class="card"><h3>Not just ask an LLM</h3>
-      <p>An LLM that judges payments directly can read the same indicator differently each time, and leaves no record of why it said yes. For a control, that is hard to defend.</p></div>
-    <div class="card"><h3>A rule as the gate</h3>
-      <p>An LLM may propose suspicious sets of payments. Each one must still pass a rule that a person approved. A claim that fails is rejected, with the check that failed. This catches false claims; it does not find what the LLM missed.</p>
-      <p><small>An idea, not built or tested here.</small></p></div>
+    <div class="card"><h3>The LLM can be left free</h3>
+      <p>Whatever the LLM produces is checked afterwards by the rule. So there is less need to tie it down with careful prompts and context: you check the result, not the process. It catches wrong claims, not what the LLM missed.</p></div>
+    <div class="card"><h3>A failure says why</h3>
+      <p>SHACL reports which check failed, with its message, such as “(R4) The payments are more than 12 hours apart”. A plain SQL query returns rows, or nothing, and any explanation has to be built by hand. A reason is something an analyst, or the LLM, can act on.</p></div>
     <div class="card"><h3>Traceable</h3>
       <p>The rule is a file under version control. Each check traces back to the indicator and to a person’s rule (R1 to R4), and the same payments always get the same answer.</p></div>
   </div>
-  <div class="note"><b>Why SHACL and not SQL?</b> A SQL query could also be the rule, and the same draft, test and repair loop would work for it. The four checks here are in fact queries (SPARQL, a close relative of SQL), so the difference is not detection power. SHACL adds a standard report that names which check failed and why, and a rule that is itself data, linked to its indicator, in an open standard. The cost: the payments must first be written as a graph (RDF). If your data sits in SQL tables, SQL is the more direct choice.</div>
+  <p class="note"><b>Our reasoning, not a tested comparison with SQL.</b> Here the agent drafts the rule and test cases check it. An LLM that proposes suspicious sets, checked by the rule, is an idea that is not built. The cost of SHACL: the payments must first be written as a graph (RDF).</p>
 </div></section>
 
 <section><div class="in">
